@@ -1,0 +1,54 @@
+services:
+  clickhouse-db:
+    image: clickhouse:latest
+    container_name: clickhouse-db
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+      - clickhouse-logs:/var/lib/clickhouse-server
+    ports:
+      - 8123:8123
+      - 9000:9000
+    environment:
+      - CLICKHOUSE_DB=steam_data
+      - CLICKHOUSE_USER=admin
+      - CLICKHOUSE_PASSWORD=pass1234
+      - TZ=America/Sao_Paulo
+    networks:
+      - clickhousing
+  
+  clickhouse-mcp:
+    container_name: clickhouse-mcp
+    image: mcp/clickhouse:latest
+    networks:
+      - clickhousing
+    environment:
+      - CLICKHOUSE_HOST=clickhouse-db
+      - CLICKHOUSE_USER=admin
+      - CLICKHOUSE_PASSWORD=pass1234
+      - CLICKHOUSE_MCP_SERVER_TRANSPORT=http
+      - CLICKHOUSE_MCP_BIND_HOST=0.0.0.0
+      - CLICKHOUSE_PORT=8123
+      - CLICKHOUSE_SECURE=false
+    ports:
+      - 8000:8000
+    depends_on:
+      - clickhouse-db
+
+
+volumes:
+  clickhouse-data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./docker/clickhouse-data
+  clickhouse-logs:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./docker/clickhouse-logs
+
+networks:
+  clickhousing:
+    driver: bridge
