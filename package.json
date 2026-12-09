@@ -1,0 +1,32 @@
+{
+  "name": "gen-ui-visualization",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "sample": "node ./scripts/get-sample.ts",
+    "sample:trace-gc": "node --trace-gc ./scripts/get-sample.ts",
+    "sample:inspect": "node --inspect-brk ./scripts/get-sample.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.28.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.28.0",
+  "type": "module",
+  "dependencies": {
+    "@types/node": "^26.6.11",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "stream-chain": "^4.4.2",
+    "stream-json": "^3.9.0"
+  }
+}
