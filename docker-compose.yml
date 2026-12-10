@@ -4,7 +4,6 @@ services:
     container_name: clickhouse-db
     volumes:
       - clickhouse-data:/var/lib/clickhouse
-      - clickhouse-logs:/var/lib/clickhouse-server
     ports:
       - 8123:8123
       - 9000:9000
@@ -36,17 +35,6 @@ services:
 
 volumes:
   clickhouse-data:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ./docker/clickhouse-data
-  clickhouse-logs:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: ./docker/clickhouse-logs
 
 networks:
   clickhousing:

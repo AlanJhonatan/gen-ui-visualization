@@ -5,9 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "sample": "node ./scripts/get-sample.ts",
-    "sample:trace-gc": "node --trace-gc ./scripts/get-sample.ts",
-    "sample:inspect": "node --inspect-brk ./scripts/get-sample.ts"
+    "sample": "tsx ./src/scripts/get-sample.ts"
   },
   "keywords": [],
   "author": "",
@@ -22,11 +20,16 @@
   "packageManager": "pnpm@12.28.0",
   "type": "module",
   "dependencies": {
+    "@clickhouse/client": "^1.26.0",
     "@types/node": "^26.6.11",
     "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
     "stream-chain": "^4.4.2",
-    "stream-json": "^3.9.0"
+    "stream-json": "^3.9.0",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
   }
 }

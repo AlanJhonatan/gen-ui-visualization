@@ -1,7 +1,10 @@
+# this file has all my walktrough
+breadcrumbs.md
+
 node_modules/
 data/**
 docker/**
 
 *.log
 
-breadcrumbs.md
+.env
