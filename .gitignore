@@ -2,9 +2,14 @@
 breadcrumbs.md
 
 node_modules/
-data/**
+
+
+
 docker/**
 
 *.log
 
 .env
+
+/data/*
+!/data/.gitkeep
