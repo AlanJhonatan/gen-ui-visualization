@@ -1,4 +1,4 @@
-export {};
+export { };
 
 declare global {
   namespace NodeJS {
@@ -6,6 +6,8 @@ declare global {
       CLICKHOUSE_URL: string;
       CLICKHOUSE_USER: string;
       CLICKHOUSE_PASSWORD: string;
+      CLICKHOUSE_DATABASE: string;
+      CLICKHOUSE_AGENT_PASSWORD: string;
     }
   }
 }
