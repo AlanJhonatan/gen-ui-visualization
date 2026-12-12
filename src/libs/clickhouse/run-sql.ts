@@ -1,7 +1,7 @@
 import { ClickHouseClient } from "@clickhouse/client";
-import { error } from "node:console";
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import path from "node:path";
 
 export const runSQL = async (
   client: ClickHouseClient,
@@ -33,3 +33,6 @@ export const runSQL = async (
     console.log(`✔️ ${firstline}... (${Math.round(performance.now() - startTime)} ms)`);
   }
 };
+
+export const sqlpath = (filename: string) =>
+  path.join(import.meta.dirname, "..", "..", "db", filename);
